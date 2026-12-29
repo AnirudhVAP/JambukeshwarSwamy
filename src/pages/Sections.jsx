@@ -496,7 +496,7 @@ export function Footer({ s, t }) {
           <div>© {new Date().getFullYear()} {s.village}. Har Har Mahadev.</div>
         </div>
         <div className="socials">
-          {s.youtube_channel_url && <a href={s.youtube_channel_url} target="_blank" rel="noreferrer" aria-label="YouTube">▶</a>}
+          {s.youtube_channel_url && <a href={s.youtube_channel_url} target="_blank" rel="noreferrer" aria-label="YouTube" title="YouTube"><YouTubeIcon /></a>}
           {s.instagram_url && <a href={s.instagram_url} target="_blank" rel="noreferrer" aria-label="Instagram">📸</a>}
           {s.facebook_url && <a href={s.facebook_url} target="_blank" rel="noreferrer" aria-label="Facebook">f</a>}
           {s.whatsapp && <a href={wa(s.whatsapp)} target="_blank" rel="noreferrer" aria-label="WhatsApp">💬</a>}
@@ -516,5 +516,15 @@ export function Footer({ s, t }) {
         </div>
       </div>
     </footer>
+  );
+}
+
+// YouTube logo as inline SVG: part of the page itself, so it shows instantly with no file to download.
+function YouTubeIcon() {
+  return (
+    <svg className="yt-icon" viewBox="0 0 28 20" width="24" height="17" aria-hidden="true" focusable="false">
+      <path fill="#FF0000" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5c.6-2.2.6-6.9.6-6.9s0-4.7-.6-6.9Z" />
+      <path fill="#FFFFFF" d="M11.2 14.3 18.4 10l-7.2-4.3v8.6Z" />
+    </svg>
   );
 }

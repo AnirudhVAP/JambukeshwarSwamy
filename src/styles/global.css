@@ -293,6 +293,8 @@ footer { padding: 40px 0 90px; border-top: 1px solid var(--line); color: var(--m
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
 .socials { display: flex; gap: 10px; }
 .socials a { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--glass); border: 1px solid var(--line); color: var(--ink); }
+.socials .yt-icon { display: block; transition: transform .2s ease; }
+.socials a:hover .yt-icon, .socials a:focus-visible .yt-icon { transform: scale(1.12); }
 
 /* Mobile bottom action bar */
 .mbar { display: none; }
