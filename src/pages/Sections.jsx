@@ -3,7 +3,7 @@ import QRCode from 'qrcode';
 import * as api from '../lib/api.js';
 import { DAYS, fmtTime, fmtDate, upcoming, inr } from '../lib/time.js';
 import { mapEmbed, directions, tel, wa, upiLink, parsePost, isMobile } from '../lib/links.js';
-import { NATARAJA, PHOTO_CREDITS } from '../lib/images.js';
+import { SHIVA_TANDAVA, PHOTO_CREDITS } from '../lib/images.js';
 
 // Footer "Admin" link: the admin deployment's URL (VITE_ADMIN_URL) when the site is hosted on its own,
 // the in-app admin route when both are built together (local dev, Android app), hidden otherwise.
@@ -412,7 +412,7 @@ export function Donate({ s, poojas, events = [], t, preset }) {
           <div className="card glass reveal">
             {ref ? (
               <div className="success">
-                <img className="success-art" src={NATARAJA} alt="" width="760" height="976" />
+                <img className="success-art" src={SHIVA_TANDAVA} alt="" width="780" height="720" />
                 <h3>🙏 {t('thanks')}</h3>
                 <p className="muted">{t('yourRef')}</p>
                 <div className="ref">{ref}</div>
@@ -503,7 +503,7 @@ export function Footer({ s, t }) {
           <a href="#top" aria-label="Back to top">↑</a>
         </div>
         {ADMIN_LINK && <a href={ADMIN_LINK} className="muted" style={{ fontSize: '.8rem' }}>Admin</a>}
-        <div className="photo-credits">
+        {PHOTO_CREDITS.length > 0 && <div className="photo-credits">
           Photos:{' '}
           {PHOTO_CREDITS.map((c, i) => (
             <span key={c.source}>
@@ -513,7 +513,7 @@ export function Footer({ s, t }) {
               {c.note && ` (${c.note})`}
             </span>
           ))}
-        </div>
+        </div>}
       </div>
     </footer>
   );

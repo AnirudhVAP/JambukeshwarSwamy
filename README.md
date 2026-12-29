@@ -130,7 +130,7 @@ Build locally the same way: `APP_TARGET=site npm run build` or `APP_TARGET=admin
 ```
 src/
   main.jsx               routes: "/" website, "/admin/*" dashboard (separate bundle)
-  components/Intro.jsx   opening animation: lingam → third eye → pupil → Nataraja → light
+  components/Intro.jsx   opening animation: lingam → third eye → zoom → cosmic Tandava → glow
   components/Nataraja.jsx, Linga.jsx   SVG artwork
   pages/Home.jsx         header, hero, live strip
   pages/Sections.jsx     about, timings, poojas, events, gallery, videos, posts, donate, location
@@ -144,7 +144,7 @@ android/                 Capacitor Android project
 ```
 
 ### Customising
-- **Swamy photos**: the intro uses the temple's own lingam (`public/images/temple-lingam.webp`); its painted third eye is at `--eye-x` / `--eye-y` on `.intro__linga` in `global.css`, so update those if you swap the photo. The home-page card cycles through `public/images/temple/hero-*.webp` (list and timing in `src/lib/images.js`: `HERO_SLIDES`, `SLIDE_MS`). The Nataraja (`nataraja.webp`) appears inside the intro and on the donation thank-you.
+- **Swamy photos**: the intro uses the temple's own lingam (`public/images/temple-lingam.webp`); its painted third eye is at `--eye-x` / `--eye-y` on `.intro__linga` in `global.css`, so update those if you swap the photo. The home-page card cycles through `public/images/temple/hero-*.webp` (list and timing in `src/lib/images.js`: `HERO_SLIDES`, `SLIDE_MS`). The cosmic Tandava artwork (`shiva-tandava.webp`, edges faded to transparent) appears inside the intro and on the donation thank-you.
 - **Intro**: timing is in `styles/global.css` (`.intro__*` rules); total length is `TOTAL` in `Intro.jsx`. It plays once per visit, has a Skip button, and is replaced by a short fade on devices set to reduce motion. 
 - **3D tilt** runs only with a real mouse. Phones get no pop-up or tilt effects.
 - **Colours** are CSS variables at the top of `global.css`.
@@ -152,4 +152,4 @@ android/                 Capacitor Android project
 
 ### Photo credits
 - Swamy and temple photos: shared by the temple.
-- Nataraja: Chola-period bronze, photographed by the Los Angeles County Museum of Art (LACMA), public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Shiva_as_the_Lord_of_Dance_LACMA_edit.jpg).
+- Cosmic Tandava artwork: supplied by the temple.

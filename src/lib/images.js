@@ -20,9 +20,9 @@ export const HERO_SLIDES = [
   { src: './images/temple/hero-11.webp', alt: 'Swamy in the sannidhi with offerings' },
 ];
 
-// Chola bronze Nataraja, photographed by LACMA (public domain). Used inside the opening animation and the donation thank-you.
-export const NATARAJA = './images/nataraja.webp';
+// Lord Shiva's cosmic Tandava, supplied by the temple. Its edges fade to transparent in the file itself, so it needs no CSS mask.
+// Shown inside the opening animation and on the donation thank-you.
+export const SHIVA_TANDAVA = './images/shiva-tandava.webp';
 
-export const PHOTO_CREDITS = [
-  { what: 'Nataraja bronze', who: 'LACMA', license: 'Public domain', source: 'https://commons.wikimedia.org/wiki/File:Shiva_as_the_Lord_of_Dance_LACMA_edit.jpg' },
-];
+// Third-party photos that need a credit in the footer (none at the moment).
+export const PHOTO_CREDITS = [];
