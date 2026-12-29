@@ -4,7 +4,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { seed } from './demoData.js';
 import { compressImage } from './image.js';
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, ADMIN_LOGIN_ID, ADMIN_LOGIN_EMAIL, ADMIN_PASSWORD_SUFFIX } from './config.js';
 
 const URL_ = import.meta.env.VITE_SUPABASE_URL || SUPABASE_URL;
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || SUPABASE_ANON_KEY;
@@ -157,7 +157,13 @@ export async function signIn(email, password) {
     try { sessionStorage.setItem(DEMO_AUTH, email || 'admin@demo'); } catch { /* ignore */ }
     return { email };
   }
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  // Login ID "ADMIN" maps to the temple's shared admin account; an email address signs in as itself.
+  const id = String(email || '').trim();
+  const shared = id.toLowerCase() === ADMIN_LOGIN_ID;
+  const { data, error } = await supabase.auth.signInWithPassword(shared
+    ? { email: ADMIN_LOGIN_EMAIL, password: password + ADMIN_PASSWORD_SUFFIX }
+    : { email: id, password });
+  if (error && /invalid login credentials/i.test(error.message)) throw new Error('Wrong login ID or password.');
   fail(error);
   const { data: ok } = await supabase.rpc('is_admin');
   if (!ok) { await supabase.auth.signOut(); throw new Error('This account is not an admin.'); }

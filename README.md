@@ -17,7 +17,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173 (admin: http://localhost:5173/#/admin). It uses the live Supabase project set in `src/lib/config.js`, the same data as the deployed site.
+Open http://localhost:5173 (admin: http://localhost:5173/#/admin, login ID `ADMIN`, or an admin's email). It uses the live Supabase project set in `src/lib/config.js`, the same data as the deployed site.
 
 To experiment without touching live data, run `VITE_DEMO=true npm run dev`: sample data kept only in that browser (admin password `demo`). Demo mode never appears in deployed builds or the APK.
 

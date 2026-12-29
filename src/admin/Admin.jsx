@@ -170,7 +170,7 @@ function Login({ onIn }) {
       <form className="card glass" onSubmit={go} style={{ display: 'grid', gap: 14 }}>
         <div style={{ textAlign: 'center' }}><img src="./icon.svg" alt="" style={{ width: 64, margin: '0 auto 10px', borderRadius: 16 }} /><h2 style={{ fontSize: '1.8rem' }}>Temple Admin</h2></div>
         {api.DEMO && <p className="demo-banner" style={{ margin: 0 }}><span>Demo mode: any email, password <b>demo</b></span></p>}
-        <label className="f"><span>Email</span><input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" /></label>
+        <label className="f"><span>Login ID</span><input type="text" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" autoCapitalize="characters" autoCorrect="off" spellCheck={false} /></label>
         <label className="f"><span>Password</span><input type="password" required value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="current-password" /></label>
         {err && <p className="error">{err}</p>}
         <button className="btn btn--gold" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
