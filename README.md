@@ -10,15 +10,16 @@ Everything shown on the website comes from the dashboard, so nothing is hard-cod
 
 ---
 
-## 1. Try it right now (demo mode)
+## 1. Run it locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:5173. With no Supabase keys the app runs in **demo mode**: sample data, saved only in that browser.
-Admin: http://localhost:5173/#/admin, any email, password `demo`.
+Open http://localhost:5173 (admin: http://localhost:5173/#/admin). It uses the live Supabase project set in `src/lib/config.js`, the same data as the deployed site.
+
+To experiment without touching live data, run `VITE_DEMO=true npm run dev`: sample data kept only in that browser (admin password `demo`). Demo mode never appears in deployed builds or the APK.
 
 ---
 
@@ -109,14 +110,14 @@ One repository, two Vercel projects. Both import this same GitHub repo; the `APP
 |---|---|---|
 | Suggested name | `jambukeshwaraswamy` | `jambukeshwaraswamy-admin` |
 | `APP_TARGET` | `site` | `admin` |
-| `VITE_SUPABASE_URL` | your Supabase URL | same |
-| `VITE_SUPABASE_ANON_KEY` | your anon key | same |
 | `VITE_ADMIN_URL` | the admin project's URL (footer "Admin" link; leave out to hide the link) | — |
 | `VITE_SITE_URL` | — | the website project's URL ("View website" link) |
 
 1. Vercel → **Add New → Project** → import this repo. Name it, open **Environment Variables**, add the website column, then **Deploy**.
 2. Repeat for the admin project, with the admin column.
 3. Once both have URLs, fill in `VITE_ADMIN_URL` and `VITE_SITE_URL`, then **Deployments → ⋯ → Redeploy** on each. `VITE_` values are baked in at build time, so a change needs a redeploy.
+
+The live Supabase project is already in `src/lib/config.js`, so no Supabase variables are needed (set `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` only to use a different project). Never set `VITE_DEMO` on Vercel.
 
 Every push to `main` then redeploys both. The website build contains no admin code at all; the admin build is marked `noindex` so search engines skip it. Never add the `service_role` key to Vercel; the anon key is the only one the apps need.
 
@@ -134,7 +135,7 @@ src/
   pages/Home.jsx         header, hero, live strip
   pages/Sections.jsx     about, timings, poojas, events, gallery, videos, posts, donate, location
   admin/                 dashboard screens
-  lib/api.js             all data access (Supabase or demo)
+  lib/api.js             all data access (Supabase; demo only with VITE_DEMO=true)
   lib/i18n.jsx           EN / TE / HI / TA interface text
   styles/global.css      glass + 3D theme, intro timeline
 supabase/schema.sql      database, security rules, storage

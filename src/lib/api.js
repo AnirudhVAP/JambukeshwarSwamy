@@ -1,12 +1,14 @@
-// Data layer. Uses Supabase when VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY are set,
-// otherwise runs in DEMO MODE with sample data kept in this browser's localStorage.
+// Data layer. Always uses the live Supabase project (src/lib/config.js, or VITE_SUPABASE_* if set).
+// Demo mode (sample data kept in this browser only) is for local testing and runs ONLY when started
+// with VITE_DEMO=true, e.g. `VITE_DEMO=true npm run dev`. Deployed builds and the APK never use it.
 import { createClient } from '@supabase/supabase-js';
 import { seed } from './demoData.js';
 import { compressImage } from './image.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 
-const URL_ = import.meta.env.VITE_SUPABASE_URL;
-const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
-export const DEMO = !(URL_ && KEY);
+const URL_ = import.meta.env.VITE_SUPABASE_URL || SUPABASE_URL;
+const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || SUPABASE_ANON_KEY;
+export const DEMO = import.meta.env.VITE_DEMO === 'true';
 export const supabase = DEMO ? null : createClient(URL_, KEY);
 
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
