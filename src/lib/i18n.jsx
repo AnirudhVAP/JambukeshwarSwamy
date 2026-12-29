@@ -1,0 +1,108 @@
+import { createContext, useContext, useState } from 'react';
+
+// Interface labels in 4 languages. Temple content (events, about text) is entered by the admin
+// in whichever language they prefer.
+const T = {
+  en: {
+    about: 'About', timings: 'Timings', poojas: 'Poojas', events: 'Events', gallery: 'Gallery', videos: 'Videos',
+    donate: 'Donate', contact: 'Contact', location: 'Location', menu: 'Menu',
+    todayTimings: "Today's Timings", todayPoojas: "Today's Poojas", nextFestival: 'Next Festival',
+    viewTimings: 'View Timings', getDirections: 'Get Directions', payNow: 'Offer / Pay',
+    days: 'Days', hrs: 'Hrs', min: 'Min', sec: 'Sec',
+    devotees: 'Devotees', history: 'History', features: 'Special Features',
+    darshanTimings: 'Darshan Timings', session: 'Session', openTime: 'Opens', closeTime: 'Closes', allDays: 'All days',
+    specialPoojas: 'Poojas & Sevas', bookPooja: 'Book / Offer', anyAmount: 'Any amount',
+    upcomingEvents: 'Upcoming Festivals & Events', noEvents: 'New events will be announced soon.',
+    all: 'All', latestVideos: 'Latest Videos', mostLiked: 'Most Liked', watch: 'Watch', subscribe: 'Subscribe',
+    fromInstagram: 'Latest Posts & Updates', postsSub: 'Videos, Shorts and announcements from the temple', open: 'Open', followUs: 'Follow us',
+    donationsTitle: 'Donations & Pooja Payments', scanToPay: 'Scan to pay with any UPI app',
+    payWithUpi: 'Pay with UPI app', copy: 'Copy', copied: 'Copied', bankTransfer: 'Bank transfer',
+    afterPaying: 'After paying, tell us', afterPayingSub: 'Submit your details so the committee can confirm your offering and perform the pooja in your name.',
+    name: 'Full name', phone: 'Phone', email: 'Email (optional)', gotram: 'Gotram (optional)', amount: 'Amount (₹)',
+    purpose: 'Purpose', method: 'Paid via', txnRef: 'UPI transaction ID / UTR', paidAt: 'Paid on', poojaDate: 'Pooja date (optional)',
+    screenshot: 'Payment screenshot (optional)', note: 'Message (optional)', submit: 'Submit details', submitting: 'Submitting…',
+    generalDonation: 'General Donation', thanks: 'Thank you! Your offering has been recorded.', yourRef: 'Your reference number',
+    thanksSub: 'The committee will verify the payment and contact you if needed.', another: 'Submit another',
+    phoneLabel: 'Call', whatsapp: 'WhatsApp', openMap: 'Open in Google Maps', skip: 'Skip',
+    today: 'Today', closedToday: 'No darshan scheduled today', loading: 'Loading…', none: 'None scheduled',
+  },
+  te: {
+    about: 'ఆలయం గురించి', timings: 'సమయాలు', poojas: 'పూజలు', events: 'ఉత్సవాలు', gallery: 'చిత్రాలు', videos: 'వీడియోలు',
+    donate: 'విరాళం', contact: 'సంప్రదించండి', location: 'చిరునామా', menu: 'మెనూ',
+    todayTimings: 'నేటి సమయాలు', todayPoojas: 'నేటి పూజలు', nextFestival: 'తదుపరి ఉత్సవం',
+    viewTimings: 'సమయాలు చూడండి', getDirections: 'దారి చూపించు', payNow: 'సమర్పణ / చెల్లింపు',
+    days: 'రోజులు', hrs: 'గంటలు', min: 'నిమి', sec: 'సెక',
+    devotees: 'భక్తులు', history: 'చరిత్ర', features: 'విశేషాలు',
+    darshanTimings: 'దర్శన సమయాలు', session: 'దర్శనం', openTime: 'తెరుచు', closeTime: 'మూయు', allDays: 'ప్రతి రోజు',
+    specialPoojas: 'పూజలు & సేవలు', bookPooja: 'బుక్ / సమర్పించు', anyAmount: 'ఏ మొత్తమైనా',
+    upcomingEvents: 'రాబోయే ఉత్సవాలు', noEvents: 'కొత్త కార్యక్రమాలు త్వరలో ప్రకటిస్తాము.',
+    all: 'అన్నీ', latestVideos: 'తాజా వీడియోలు', mostLiked: 'ఎక్కువ ఇష్టపడినవి', watch: 'చూడండి', subscribe: 'సబ్‌స్క్రైబ్',
+    fromInstagram: 'తాజా పోస్టులు & సమాచారం', postsSub: 'ఆలయ వీడియోలు, షార్ట్స్ మరియు ప్రకటనలు', open: 'తెరవండి', followUs: 'ఫాలో అవ్వండి',
+    donationsTitle: 'విరాళాలు & పూజ చెల్లింపులు', scanToPay: 'ఏదైనా UPI యాప్‌తో స్కాన్ చేసి చెల్లించండి',
+    payWithUpi: 'UPI యాప్‌తో చెల్లించండి', copy: 'కాపీ', copied: 'కాపీ అయింది', bankTransfer: 'బ్యాంక్ బదిలీ',
+    afterPaying: 'చెల్లించిన తర్వాత, మాకు తెలియజేయండి', afterPayingSub: 'కమిటీ మీ సమర్పణను ధృవీకరించి మీ పేరున పూజ చేయడానికి మీ వివరాలు ఇవ్వండి.',
+    name: 'పూర్తి పేరు', phone: 'ఫోన్', email: 'ఈమెయిల్ (ఐచ్ఛికం)', gotram: 'గోత్రం (ఐచ్ఛికం)', amount: 'మొత్తం (₹)',
+    purpose: 'ఉద్దేశ్యం', method: 'చెల్లింపు విధానం', txnRef: 'UPI లావాదేవీ ID / UTR', paidAt: 'చెల్లించిన తేదీ', poojaDate: 'పూజ తేదీ (ఐచ్ఛికం)',
+    screenshot: 'చెల్లింపు స్క్రీన్‌షాట్ (ఐచ్ఛికం)', note: 'సందేశం (ఐచ్ఛికం)', submit: 'వివరాలు పంపండి', submitting: 'పంపుతోంది…',
+    generalDonation: 'సాధారణ విరాళం', thanks: 'ధన్యవాదాలు! మీ సమర్పణ నమోదైంది.', yourRef: 'మీ రిఫరెన్స్ నంబర్',
+    thanksSub: 'కమిటీ చెల్లింపును ధృవీకరిస్తుంది, అవసరమైతే మిమ్మల్ని సంప్రదిస్తుంది.', another: 'మరొకటి పంపండి',
+    phoneLabel: 'కాల్', whatsapp: 'వాట్సాప్', openMap: 'గూగుల్ మ్యాప్స్‌లో తెరవండి', skip: 'దాటవేయి',
+    today: 'ఈ రోజు', closedToday: 'ఈ రోజు దర్శనం లేదు', loading: 'లోడ్ అవుతోంది…', none: 'ఏమీ లేవు',
+  },
+  hi: {
+    about: 'मंदिर के बारे में', timings: 'समय', poojas: 'पूजा', events: 'उत्सव', gallery: 'गैलरी', videos: 'वीडियो',
+    donate: 'दान', contact: 'संपर्क', location: 'स्थान', menu: 'मेनू',
+    todayTimings: 'आज का समय', todayPoojas: 'आज की पूजा', nextFestival: 'अगला उत्सव',
+    viewTimings: 'समय देखें', getDirections: 'रास्ता देखें', payNow: 'अर्पण / भुगतान',
+    days: 'दिन', hrs: 'घंटे', min: 'मिनट', sec: 'सेकंड',
+    devotees: 'भक्त', history: 'इतिहास', features: 'विशेषताएँ',
+    darshanTimings: 'दर्शन समय', session: 'दर्शन', openTime: 'खुलता', closeTime: 'बंद', allDays: 'प्रतिदिन',
+    specialPoojas: 'पूजा व सेवाएँ', bookPooja: 'बुक / अर्पण', anyAmount: 'कोई भी राशि',
+    upcomingEvents: 'आगामी उत्सव व कार्यक्रम', noEvents: 'नए कार्यक्रम जल्द घोषित होंगे।',
+    all: 'सभी', latestVideos: 'नवीनतम वीडियो', mostLiked: 'सबसे पसंदीदा', watch: 'देखें', subscribe: 'सब्सक्राइब',
+    fromInstagram: 'नवीनतम पोस्ट व अपडेट', postsSub: 'मंदिर के वीडियो, शॉर्ट्स और घोषणाएँ', open: 'खोलें', followUs: 'फ़ॉलो करें',
+    donationsTitle: 'दान व पूजा भुगतान', scanToPay: 'किसी भी UPI ऐप से स्कैन करके भुगतान करें',
+    payWithUpi: 'UPI ऐप से भुगतान', copy: 'कॉपी', copied: 'कॉपी हुआ', bankTransfer: 'बैंक ट्रांसफ़र',
+    afterPaying: 'भुगतान के बाद हमें बताएँ', afterPayingSub: 'अपना विवरण भेजें ताकि समिति आपका अर्पण पुष्टि कर आपके नाम से पूजा कर सके।',
+    name: 'पूरा नाम', phone: 'फ़ोन', email: 'ईमेल (वैकल्पिक)', gotram: 'गोत्र (वैकल्पिक)', amount: 'राशि (₹)',
+    purpose: 'उद्देश्य', method: 'भुगतान माध्यम', txnRef: 'UPI ट्रांज़ैक्शन ID / UTR', paidAt: 'भुगतान तिथि', poojaDate: 'पूजा तिथि (वैकल्पिक)',
+    screenshot: 'भुगतान स्क्रीनशॉट (वैकल्पिक)', note: 'संदेश (वैकल्पिक)', submit: 'विवरण भेजें', submitting: 'भेजा जा रहा है…',
+    generalDonation: 'सामान्य दान', thanks: 'धन्यवाद! आपका अर्पण दर्ज हो गया।', yourRef: 'आपका संदर्भ नंबर',
+    thanksSub: 'समिति भुगतान की पुष्टि करेगी और आवश्यकता होने पर संपर्क करेगी।', another: 'एक और भेजें',
+    phoneLabel: 'कॉल', whatsapp: 'व्हाट्सऐप', openMap: 'गूगल मैप्स में खोलें', skip: 'छोड़ें',
+    today: 'आज', closedToday: 'आज दर्शन नहीं', loading: 'लोड हो रहा है…', none: 'कोई नहीं',
+  },
+  ta: {
+    about: 'கோவில் பற்றி', timings: 'நேரம்', poojas: 'பூஜைகள்', events: 'விழாக்கள்', gallery: 'படங்கள்', videos: 'வீடியோக்கள்',
+    donate: 'நன்கொடை', contact: 'தொடர்பு', location: 'இடம்', menu: 'மெனு',
+    todayTimings: 'இன்றைய நேரம்', todayPoojas: 'இன்றைய பூஜைகள்', nextFestival: 'அடுத்த விழா',
+    viewTimings: 'நேரம் பார்க்க', getDirections: 'வழி காட்டு', payNow: 'காணிக்கை / செலுத்த',
+    days: 'நாட்கள்', hrs: 'மணி', min: 'நிமி', sec: 'வினா',
+    devotees: 'பக்தர்கள்', history: 'வரலாறு', features: 'சிறப்புகள்',
+    darshanTimings: 'தரிசன நேரம்', session: 'தரிசனம்', openTime: 'திறப்பு', closeTime: 'மூடல்', allDays: 'தினமும்',
+    specialPoojas: 'பூஜைகள் & சேவைகள்', bookPooja: 'பதிவு / காணிக்கை', anyAmount: 'எந்த தொகையும்',
+    upcomingEvents: 'வரவிருக்கும் விழாக்கள்', noEvents: 'புதிய நிகழ்வுகள் விரைவில் அறிவிக்கப்படும்.',
+    all: 'அனைத்தும்', latestVideos: 'சமீபத்திய வீடியோக்கள்', mostLiked: 'அதிகம் விரும்பியவை', watch: 'பார்க்க', subscribe: 'சப்ஸ்கிரைப்',
+    fromInstagram: 'சமீபத்திய பதிவுகள் & அறிவிப்புகள்', postsSub: 'கோவில் வீடியோக்கள், ஷார்ட்ஸ் மற்றும் அறிவிப்புகள்', open: 'திற', followUs: 'பின்தொடர',
+    donationsTitle: 'நன்கொடை & பூஜை கட்டணம்', scanToPay: 'எந்த UPI செயலியிலும் ஸ்கேன் செய்து செலுத்தவும்',
+    payWithUpi: 'UPI செயலியில் செலுத்து', copy: 'நகல்', copied: 'நகலெடுக்கப்பட்டது', bankTransfer: 'வங்கி பரிமாற்றம்',
+    afterPaying: 'செலுத்திய பின் எங்களுக்கு தெரிவிக்கவும்', afterPayingSub: 'குழு உங்கள் காணிக்கையை உறுதிசெய்து உங்கள் பெயரில் பூஜை செய்ய விவரங்களை அனுப்பவும்.',
+    name: 'முழு பெயர்', phone: 'தொலைபேசி', email: 'மின்னஞ்சல் (விருப்பம்)', gotram: 'கோத்திரம் (விருப்பம்)', amount: 'தொகை (₹)',
+    purpose: 'நோக்கம்', method: 'செலுத்திய முறை', txnRef: 'UPI பரிவர்த்தனை ID / UTR', paidAt: 'செலுத்திய தேதி', poojaDate: 'பூஜை தேதி (விருப்பம்)',
+    screenshot: 'கட்டண ஸ்கிரீன்ஷாட் (விருப்பம்)', note: 'செய்தி (விருப்பம்)', submit: 'விவரங்களை அனுப்பு', submitting: 'அனுப்புகிறது…',
+    generalDonation: 'பொது நன்கொடை', thanks: 'நன்றி! உங்கள் காணிக்கை பதிவு செய்யப்பட்டது.', yourRef: 'உங்கள் குறிப்பு எண்',
+    thanksSub: 'குழு கட்டணத்தை சரிபார்த்து தேவைப்பட்டால் உங்களை தொடர்பு கொள்ளும்.', another: 'மற்றொன்று அனுப்பு',
+    phoneLabel: 'அழைக்க', whatsapp: 'வாட்ஸ்அப்', openMap: 'கூகுள் மேப்ஸில் திற', skip: 'தவிர்',
+    today: 'இன்று', closedToday: 'இன்று தரிசனம் இல்லை', loading: 'ஏற்றுகிறது…', none: 'எதுவும் இல்லை',
+  },
+};
+export const LANGS = [['en', 'English'], ['te', 'తెలుగు'], ['hi', 'हिन्दी'], ['ta', 'தமிழ்']];
+
+const Ctx = createContext(null);
+export function LangProvider({ children }) {
+  const [lang, setLangState] = useState(() => { try { return localStorage.getItem('sjs-lang') || 'en'; } catch { return 'en'; } });
+  const setLang = (l) => { setLangState(l); try { localStorage.setItem('sjs-lang', l); } catch { /* ignore */ } document.documentElement.lang = l; };
+  const t = (k) => T[lang]?.[k] ?? T.en[k] ?? k;
+  return <Ctx.Provider value={{ lang, setLang, t }}>{children}</Ctx.Provider>;
+}
+export const useLang = () => useContext(Ctx);

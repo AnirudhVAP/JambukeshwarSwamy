@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sri Jambukeswara Swamy Sivalayam, Mangalam</title>
+    <meta name="description" content="Sri Jambukeswara Swamy Sivalayam, Mangalam: darshan timings, poojas, festivals, donations and live updates." />
+    <meta name="theme-color" content="#0b0716" />
+    <meta property="og:title" content="Sri Jambukeswara Swamy Sivalayam" />
+    <meta property="og:description" content="Om Namah Shivaya. Timings, poojas, festivals and donations." />
+    <!-- Opening screen painted from this file alone, before any CSS or JS arrives: the night sky with a glowing Om.
+         React replaces it on first render; the intro (src/components/Intro.jsx) starts from the same picture, so there is no jump. -->
+    <style>
+      html, body { background: #05030b; margin: 0; }
+      .splash { position: fixed; inset: 0; display: grid; place-items: center; background:
+        radial-gradient(1.3px 1.3px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 80% 22%, #fff, transparent),
+        radial-gradient(1.2px 1.2px at 64% 74%, #ffe9b0, transparent), radial-gradient(1px 1px at 30% 82%, #fff, transparent),
+        radial-gradient(1.4px 1.4px at 90% 60%, #fff, transparent), radial-gradient(1px 1px at 45% 35%, #fff, transparent),
+        radial-gradient(900px 600px at 50% 60%, rgba(90, 50, 170, .35), transparent 70%), #05030b; }
+      .splash__om { font: 400 clamp(64px, 18vmin, 120px)/1 serif; color: #f2c14e; text-shadow: 0 0 18px rgba(255, 190, 80, .8), 0 0 60px rgba(255, 150, 40, .45);
+        animation: splashPulse 2.4s ease-in-out infinite; }
+      @keyframes splashPulse { 50% { opacity: .55; transform: scale(.96); } }
+      @media (prefers-reduced-motion: reduce) { .splash__om { animation: none; } }
+    </style>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <!-- Photos used by the opening animation: fetch them straight away -->
+    <link rel="preload" as="image" href="./images/temple-lingam.webp" type="image/webp" />
+    <link rel="preload" as="image" href="./images/nataraja.webp" type="image/webp" />
+  </head>
+  <body>
+    <div id="root"><div class="splash" aria-hidden="true"><span class="splash__om">ॐ</span></div></div>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>

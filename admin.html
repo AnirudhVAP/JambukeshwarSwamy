@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Temple Admin · Sri Jambukeswara Swamy Sivalayam</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0b0716" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <script>
+      // Standalone admin app: always open the dashboard. When served as admin.html next to the
+      // public site, point "View website" at it (the separate admin deployment uses VITE_SITE_URL).
+      if (/admin\.html$/.test(location.pathname)) window.SJS_SITE_URL = './index.html#/';
+      if (!location.hash.startsWith('#/admin')) location.replace('#/admin');
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
+</html>
