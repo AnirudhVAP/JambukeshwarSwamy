@@ -108,13 +108,13 @@ export default function Admin() {
           ☰{pending > 0 && <i className="badge-n" aria-label={`${pending} pending payments`}>{pending}</i>}
         </button>
         <b>{current ? <><span aria-hidden="true">{current[1]}</span> {current[2]}</> : 'Temple Admin'}</b>
-        <a href={SITE} aria-label="View website"><img src="./icon.svg" alt="" /></a>
+        <a href={SITE} aria-label="View website"><img src="./logo.webp" alt="" /></a>
       </header>
       {menu && <div className="adm-scrim" onClick={() => setMenu(false)} />}
       <div className="adm">
         <aside id="adm-menu" className={`adm-side ${menu ? 'open' : ''}`}>
           <button className="adm-close" aria-label="Close menu" onClick={() => setMenu(false)}>✕</button>
-          <a className="brand" href={SITE}><img src="./icon.svg" alt="" /><span><b>Temple Admin</b><small>{user.email}</small></span></a>
+          <a className="brand" href={SITE}><img src="./logo.webp" alt="" /><span><b>Temple Admin</b><small>{user.email}</small></span></a>
           {NAV.map(link)}
           <div className="spacer" />
           <a href={SITE}><span>🌐</span>View website</a>
@@ -168,7 +168,7 @@ function Login({ onIn }) {
     <div className="login">
       <div className="cosmos"><div className="orb orb--a" /></div>
       <form className="card glass" onSubmit={go} style={{ display: 'grid', gap: 14 }}>
-        <div style={{ textAlign: 'center' }}><img src="./icon.svg" alt="" style={{ width: 64, margin: '0 auto 10px', borderRadius: 16 }} /><h2 style={{ fontSize: '1.8rem' }}>Temple Admin</h2></div>
+        <div style={{ textAlign: 'center' }}><img src="./logo.webp" alt="" style={{ width: 64, margin: '0 auto 10px', borderRadius: 16 }} /><h2 style={{ fontSize: '1.8rem' }}>Temple Admin</h2></div>
         {api.DEMO && <p className="demo-banner" style={{ margin: 0 }}><span>Demo mode: any email, password <b>demo</b></span></p>}
         <label className="f"><span>Login ID</span><input type="text" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username" autoCapitalize="characters" autoCorrect="off" spellCheck={false} /></label>
         <label className="f"><span>Password</span><input type="password" required value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="current-password" /></label>

@@ -65,7 +65,7 @@ export default function Home() {
       <header className={`nav ${scrolled ? 'scrolled' : ''}`}>
         <div className="wrap">
           <a href="#top" className="brand" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-            <img src="./icon.svg" alt="" />
+            <img src="./logo.webp" alt="" width="40" height="40" />
             <span><b>{s.temple_name || 'Sri Jambukeswara Swamy Sivalayam'}</b><small>{s.village || 'Mangalam Gramam'}</small></span>
           </a>
           <nav className={`links ${menu ? 'open' : ''}`} onClick={() => setMenu(false)}>
