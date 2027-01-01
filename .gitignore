@@ -8,3 +8,4 @@ dist/
 supabase/.temp/
 supabase/.db-password
 *.apk
+!release/sivalayam.apk

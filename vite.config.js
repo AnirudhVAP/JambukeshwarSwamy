@@ -1,6 +1,6 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
-import { renameSync } from 'node:fs';
+import { renameSync, existsSync, mkdirSync, copyFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 // One codebase, three builds, chosen by the APP_TARGET environment variable:
@@ -27,6 +27,18 @@ export default defineConfig(({ mode }) => {
         closeBundle() {
           const out = resolve(process.cwd(), 'dist');
           renameSync(resolve(out, 'admin.html'), resolve(out, 'index.html'));
+        },
+      },
+      // The public site also serves the Android app for download at /download/sivalayam.apk.
+      // Kept out of the 'all' build on purpose: that build goes inside the APK itself.
+      target === 'site' && {
+        name: 'apk-download',
+        apply: 'build',
+        closeBundle() {
+          const apk = resolve(process.cwd(), 'release/sivalayam.apk');
+          if (!existsSync(apk)) return;
+          mkdirSync(resolve(process.cwd(), 'dist/download'), { recursive: true });
+          copyFileSync(apk, resolve(process.cwd(), 'dist/download/sivalayam.apk'));
         },
       },
     ].filter(Boolean),

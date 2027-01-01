@@ -100,6 +100,8 @@ In Android Studio: **Build → Build Bundle(s) / APK(s) → Build APK** for test
 
 The website can also be installed from Chrome as an app (**Add to Home screen**) via the included web manifest.
 
+**Phone download:** the public site serves the APK at `/download/sivalayam.apk` (e.g. https://jambukeshwaraswami.vercel.app/download/sivalayam.apk). To publish a new build, copy it over `release/sivalayam.apk` and push. It is a debug-signed test build, not a Play Store release.
+
 ---
 
 ## 6b. Hosting on Vercel: website and admin at separate URLs
