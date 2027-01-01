@@ -1,15 +1,24 @@
 import { useEffect, useState } from 'react';
 
 // Fade/tilt sections into view as the page scrolls.
+// Also watches for .reveal elements added later (e.g. the YouTube list, which loads after the page),
+// so nothing can stay invisible because it arrived after the first scan.
 export function useReveal(deps = []) {
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal:not(.in)');
-    if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+    const show = (e) => e.classList.add('in');
+    if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(show); return; }
     const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      if (en.isIntersecting) { show(en.target); io.unobserve(en.target); }
     }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    const watch = (root) => {
+      if (root.nodeType !== 1) return;
+      if (root.matches('.reveal:not(.in)')) io.observe(root);
+      root.querySelectorAll('.reveal:not(.in)').forEach((e) => io.observe(e));
+    };
+    watch(document.body);
+    const mo = new MutationObserver((muts) => muts.forEach((m) => m.addedNodes.forEach(watch)));
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { io.disconnect(); mo.disconnect(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 }
