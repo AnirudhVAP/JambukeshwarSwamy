@@ -3,9 +3,11 @@
   "appName": "Sri Jambukeswara Sivalayam",
   "webDir": "dist",
   "android": {
-    "allowMixedContent": false
+    "allowMixedContent": false,
+    "backgroundColor": "#05030b"
   },
   "server": {
     "androidScheme": "https"
-  }
+  },
+  "backgroundColor": "#05030b"
 }

@@ -13,10 +13,21 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- Night sky behind the web page, so nothing light flashes while the intro starts -->
+        <item name="android:windowBackground">@color/intro_night</item>
+        <item name="android:statusBarColor">@color/intro_night</item>
+        <item name="android:navigationBarColor">@color/intro_night</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 
 
+    <!-- Launch screen: the gold logo on the same night sky as the web intro, so the start is seamless -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
+        <item name="windowSplashScreenBackground">@color/intro_night</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+        <item name="android:statusBarColor">@color/intro_night</item>
+        <item name="android:navigationBarColor">@color/intro_night</item>
     </style>
 </resources>

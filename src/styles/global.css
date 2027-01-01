@@ -332,17 +332,20 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     radial-gradient(900px 600px at 50% 60%, rgba(90, 50, 170, .35), transparent 70%); }
 .intro__om { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; animation: fadeOut .7s ease .1s forwards; }
 
-/* Scene 1: the temple's own lingam (public/images/temple-lingam.webp). Eye position = the painted third eye on that image. */
-.intro__stage { position: relative; animation: rise 1.6s cubic-bezier(.2,.8,.2,1) both; }
-.intro__linga { --eye-x: 51.8%; --eye-y: 53.4%; position: relative; width: min(80vw, 52vh);
+/* Scene 1: the temple's own lingam (public/images/temple-lingam.webp, its oval edge fade is in the file: no CSS mask).
+   Eye position = the painted third eye on that image. will-change keeps these on their own GPU layers for the whole
+   scene, so Android WebView never re-creates a layer when one animation ends and the next begins. */
+.intro__stage { position: relative; animation: rise 1.6s cubic-bezier(.2,.8,.2,1) both; will-change: transform, opacity; }
+.intro__linga { --eye-x: 51.8%; --eye-y: 53.4%; position: relative; width: min(80vw, 52vh); will-change: transform;
   transform-origin: var(--eye-x) var(--eye-y); animation: zoomIn .95s cubic-bezier(.55,0,.85,.35) 2.9s forwards; }
-.intro__linga img { position: relative; display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none;
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%); }
+.intro__linga img { position: relative; display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
 .intro__halo { position: absolute; left: 50%; top: 50%; width: 150%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 215, 122, .5), rgba(255, 154, 60, .12) 45%, transparent 68%); animation: halo 3s ease-in-out infinite; }
 .intro__eye { position: absolute; left: var(--eye-x); top: var(--eye-y); width: 11%; aspect-ratio: 1; translate: -50% -50%;
-  transform: scale(.03, 1); animation: eyeOpen 1.2s cubic-bezier(.3,.7,.3,1) 1.5s forwards;
-  filter: drop-shadow(0 0 5px #ffcf6b) drop-shadow(0 0 16px rgba(255, 150, 40, .75)); }
+  transform: scale(.03, 1); animation: eyeOpen 1.2s cubic-bezier(.3,.7,.3,1) 1.5s forwards; will-change: transform; }
+/* Golden glow around the eye, painted as a gradient (an animated CSS filter here flickered in Android WebView) */
+.intro__eye::before { content: ''; position: absolute; inset: -55%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 207, 107, .75), rgba(255, 150, 40, .35) 55%, transparent); }
 .intro__eye i { position: absolute; inset: 15%; border-radius: 100% 0; rotate: -45deg;
   background: radial-gradient(circle, #000 0 17%, #ffdf8a 22%, #ff7a1a 42%, #b3122e 58%, #fff4d6 63%);
   animation: irisGlow 1.2s ease 1.7s both; }
